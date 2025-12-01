@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fresh Fox Slots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(circle at top, #020617, #000000);
+    color: #e5e7eb;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 12px;
+  }
+
+  .slot-wrapper {
+    width: 100%;
+    max-width: 980px;
+    background: radial-gradient(circle at top, #111827, #020617);
+    border-radius: 20px;
+    padding: 20px 20px 24px;
+    border: 1px solid rgba(148,163,184,0.5);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+  }
+
+  .slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .slot-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .slot-sub {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+  }
+
+  .user-panel {
+    text-align: right;
+    font-size: 0.86rem;
+  }
+
+  .user-panel span.value {
+    font-weight: 700;
+    color: #fbbf24;
+  }
+
+  .reel-frame {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #020617, #020617);
+    border: 2px solid #4b5563;
+    box-shadow:
+      inset 0 0 18px rgba(0,0,0,0.9),
+      0 14px 30px rgba(0,0,0,0.9);
+  }
+
+  .reels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .reel {
+    background: radial-gradient(circle at top, #020617, #000000);
+    border-radius: 14px;
+    border: 1px solid #4b5563;
+    box-shadow: inset 0 0 16px rgba(0,0,0,0.9);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .symbol {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-weight: 700;
+    font-size: 1.6rem;
+    text-shadow:
+      0 0 8px rgba(0,0,0,0.9),
+      0 0 16px rgba(0,0,0,0.8);
+    color: #f9fafb;
+  }
+
+  .symbol-inner {
+    width: 90%;
+    height: 80%;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111827;
+    box-shadow:
+      0 0 12px rgba(0,0,0,0.8),
+      inset 0 0 10px rgba(15,23,42,0.9);
+  }
+
+  .symbol-label {
+    font-size: 1.4rem;
+  }
+
+  .symbol-sub {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+    opacity: 0.8;
+  }
+
+  .symbol--low { background: radial-gradient(circle at top, #0f172a, #020617); }
+  .symbol--mid { background: radial-gradient(circle at top, #1e293b, #0b1120); }
+  .symbol--high { background: radial-gradient(circle at top, #854d0e, #451a03); }
+  .symbol--mult { background: radial-gradient(circle at top, #f97316, #7c2d12); }
+
+  .controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .controls-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .controls-left label {
+    font-size: 0.85rem;
+    color: #9ca3af;
+  }
+
+  #betInput {
+    width: 80px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #4b5563;
+    background: #020617;
+    color: #f9fafb;
+  }
+
+  button {
+    border-radius: 999px;
+    border: none;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+  }
+
+  #spinBtn {
+    background: linear-gradient(135deg, #facc15, #f97316);
+    color: #111827;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.9);
+  }
+
+  #spinBtn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.85);
+    filter: brightness(0.95);
+  }
+
+  button.secondary {
+    background: transparent;
+    color: #e5e7eb;
+    border: 1px solid #4b5563;
+    box-shadow: none;
+  }
+  button.secondary:active {
+    transform: translateY(1px) scale(0.98);
+    filter: brightness(0.9);
+  }
+
+  .message-panel {
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+
+  .msg-primary {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .msg-secondary {
+    color: #9ca3af;
+    max-height: 60px;
+    overflow-y: auto;
+  }
+
+  .payouts {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px dashed #4b5563;
+    font-size: 0.78rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .payouts h3 {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    color: #e5e7eb;
+  }
+
+  .payouts ul {
+    list-style: none;
+    line-height: 1.4;
+    color: #9ca3af;
+  }
+
+  .highlight {
+    animation: flashWin 0.6s ease-in-out 2;
+  }
+
+  @keyframes flashWin {
+    0%, 100% { filter: brightness(1); transform: scale(1); }
+    50% { filter: brightness(1.8); transform: scale(1.05); }
+  }
+
+  .spinning .symbol-inner {
+    animation: spinBlur 0.6s linear infinite;
+  }
+
+  @keyframes spinBlur {
+    0% { filter: blur(0px) brightness(1); }
+    30% { filter: blur(1.5px) brightness(1.1); }
+    70% { filter: blur(2px) brightness(0.9); }
+    100% { filter: blur(0px) brightness(1); }
+  }
+</style>
+</head>
+
+<body>
+  <div class="slot-wrapper">
+    <div class="slot-header">
+      <div>
+        <div class="slot-title">FRESH FOX SLOTS</div>
+        <div class="slot-sub">Luxury reels • Shoe care elevated • Earn & redeem</div>
+      </div>
+      <div class="user-panel">
+        <div id="userDisplay">Not logged in</div>
+        <div>Balance: <span class="value" id="balanceDisplay">0</span> coins</div>
+        <div>Last win: <span class="value" id="lastWin">0</span></div>
+      </div>
+    </div>
+
+    <div class="reel-frame">
+      <div class="reels" id="reels"></div>
+
+      <div class="controls-row" style="margin-top: 8px;">
+        <div class="controls-left">
+          <label for="betInput">Bet per spin</label>
+          <input id="betInput" type="number" min="1" value="10">
+          <button id="spinBtn">Spin</button>
+        </div>
+        <div class="controls-right">
+          <button class="secondary" onclick="redeemMenu()">Redeem rewards</button>
+          <button class="secondary" onclick="purchaseMenu()">Buy chips</button>
+          <button class="secondary" onclick="login()">Login</button>
+          <button class="secondary" onclick="goHome()">Home</button>
+        </div>
+      </div>
+
+      <div class="message-panel">
+        <div class="msg-primary" id="msgPrimary">Log in to start playing. New players get 100 free coins.</div>
+        <div class="msg-secondary" id="msgSecondary"></div>
+      </div>
+    </div>
+
+    <div class="payouts">
+      <div>
+        <h3>Symbol payouts (3 in a row)</h3>
+        <ul>
+          <li>Man with shoe = 1× bet</li>
+          <li>Bag = 2× bet</li>
+          <li>Dress shoes = 3× bet</li>
+          <li>Sneakers = 3× bet</li>
+          <li>White fox = 5× bet</li>
+          <li>Black fox = 8× bet</li>
+          <li>Gold fox = 10× bet</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Multipliers & lines</h3>
+        <ul>
+          <li>3 ×3 symbols = 10× bet</li>
+          <li>3 ×5 symbols = 25× bet</li>
+          <li>2 of a kind + ×3 = 3× that win</li>
+          <li>2 of a kind + ×5 = 5× that win</li>
+          <li>House-favoring reels, but frequent low wins</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Economy</h3>
+        <ul>
+          <li>New users: 100 free coins</li>
+          <li>$10 = 100 chips</li>
+          <li>Rewards from 2,000 up to 1,000,000 coins</li>
+          <li>Earn while we prepare Fresh Fox for launch</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* ===================== USER SYSTEM ===================== */
+
+  let currentUser = null;
+  let balance = 0;
+  let spinning = false;
+
+  const userDisplay = document.getElementById("userDisplay");
+  const balanceDisplay = document.getElementById("balanceDisplay");
+  const lastWinDisplay = document.getElementById("lastWin");
+  const msgPrimary = document.getElementById("msgPrimary");
+  const msgSecondary = document.getElementById("msgSecondary");
+  const reelsContainer = document.getElementById("reels");
+  const spinBtn = document.getElementById("spinBtn");
+  const betInput = document.getElementById("betInput");
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+
+  function apiGetUser(username) {
+    const key = "user_" + username;
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : null;
+  }
+
+  function apiSaveUser(user) {
+    const key = "user_" + user.username;
+    localStorage.setItem(key, JSON.stringify(user));
+  }
+
+  function login() {
+    const username = prompt("Enter your username:");
+    if (!username) return;
+
+    let user = apiGetUser(username);
+    if (!user) {
+      // New user via slot: also start them with 100
+      user = { username, email: null, points: 100 };
+      apiSaveUser(user);
+      alert("Welcome, " + username + "! Your account is created with 100 coins.");
+    } else {
+      alert("Welcome back, " + username + "!");
+    }
+
+    currentUser = user;
+    balance = currentUser.points;
+    updateUserPanel();
+  }
+
+  function requireLogin() {
+    if (!currentUser) {
+      alert("Please log in first.");
+      login();
+      return !!currentUser;
+    }
+    return true;
+  }
+
+  function updateUserPanel() {
+    if (currentUser) {
+      userDisplay.textContent = "Logged in as: " + currentUser.username;
+    } else {
+      userDisplay.textContent = "Not logged in";
+    }
+    balanceDisplay.textContent = balance;
+  }
+
+  function persistBalance() {
+    if (!currentUser) return;
+    currentUser.points = balance;
+    apiSaveUser(currentUser);
+  }
+
+  /* ===================== SYMBOL DEFINITIONS ===================== */
+
+  const SYMBOLS = {
+    MAN: "MAN",
+    BAG: "BAG",
+    DRESS: "DRESS",
+    SNEAK: "SNEAK",
+    FOXW: "FOXW",
+    FOXB: "FOXB",
+    FOXG: "FOXG",
+    M3: "M3",
+    M5: "M5"
+  };
+
+  const SYMBOL_META = {
+    [SYMBOLS.MAN]:   { tier: "low",  label: "👔", name: "Man", sub: "Low" },
+    [SYMBOLS.BAG]:   { tier: "mid",  label: "👜", name: "Bag", sub: "2×" },
+    [SYMBOLS.DRESS]: { tier: "mid",  label: "👞", name: "Dress", sub: "3×" },
+    [SYMBOLS.SNEAK]: { tier: "mid",  label: "👟", name: "Sneaker", sub: "3×" },
+    [SYMBOLS.FOXW]:  { tier: "high", label: "🦊", name: "White Fox", sub: "5×" },
+    [SYMBOLS.FOXB]:  { tier: "high", label: "🦊", name: "Black Fox", sub: "8×" },
+    [SYMBOLS.FOXG]:  { tier: "high", label: "🦊", name: "Gold Fox", sub: "10×" },
+    [SYMBOLS.M3]:    { tier: "mult", label: "×3", name: "x3", sub: "Multiplier" },
+    [SYMBOLS.M5]:    { tier: "mult", label: "×5", name: "x5", sub: "Multiplier" }
+  };
+
+  const PAYOUTS = {
+    [SYMBOLS.MAN]: 1,
+    [SYMBOLS.BAG]: 2,
+    [SYMBOLS.DRESS]: 3,
+    [SYMBOLS.SNEAK]: 3,
+    [SYMBOLS.FOXW]: 5,
+    [SYMBOLS.FOXB]: 8,
+    [SYMBOLS.FOXG]: 10
+  };
+
+  const REELS = [
+    [
+      SYMBOLS.MAN, SYMBOLS.MAN, SYMBOLS.BAG, SYMBOLS.DRESS,
+      SYMBOLS.MAN, SYMBOLS.FOXW, SYMBOLS.MAN, SYMBOLS.SNEAK,
+      SYMBOLS.MAN, SYMBOLS.FOXB, SYMBOLS.M3, SYMBOLS.FOXG
+    ],
+    [
+      SYMBOLS.MAN, SYMBOLS.BAG, SYMBOLS.DRESS, SYMBOLS.MAN,
+      SYMBOLS.FOXW, SYMBOLS.SNEAK, SYMBOLS.FOXB, SYMBOLS.BAG,
+      SYMBOLS.M3, SYMBOLS.FOXG, SYMBOLS.M5
+    ],
+    [
+      SYMBOLS.MAN, SYMBOLS.DRESS, SYMBOLS.BAG, SYMBOLS.MAN,
+      SYMBOLS.FOXW, SYMBOLS.SNEAK, SYMBOLS.FOXB, SYMBOLS.DRESS,
+      SYMBOLS.M3, SYMBOLS.FOXG, SYMBOLS.M5
+    ]
+  ];
+
+  const PAYLINES = [
+    [[0,0],[0,1],[0,2]],
+    [[1,0],[1,1],[1,2]],
+    [[2,0],[2,1],[2,2]],
+    [[0,0],[1,1],[2,2]],
+    [[2,0],[1,1],[0,2]],
+    [[0,0],[1,0],[2,1]],
+    [[2,0],[1,0],[0,1]],
+    [[0,1],[1,2],[2,2]],
+    [[2,1],[1,2],[0,2]]
+  ];
+
+  /* ===================== RENDERING ===================== */
+
+  function createEmptyGrid() {
+    reelsContainer.innerHTML = "";
+    for (let col = 0; col < 3; col++) {
+      const colDiv = document.createElement("div");
+      colDiv.className = "reel";
+      for (let row = 0; row < 3; row++) {
+        const cell = document.createElement("div");
+        cell.className = "symbol";
+        const inner = document.createElement("div");
+        inner.className = "symbol-inner symbol--low";
+        cell.appendChild(inner);
+        colDiv.appendChild(cell);
+      }
+      reelsContainer.appendChild(colDiv);
+    }
+  }
+
+  function renderGrid(grid) {
+    const cols = reelsContainer.querySelectorAll(".reel");
+    for (let c = 0; c < 3; c++) {
+      for (let r = 0; r < 3; r++) {
+        const symbol = grid[r][c];
+        const meta = SYMBOL_META[symbol];
+        const cell = cols[c].children[r];
+        cell.classList.remove("highlight");
+
+        const inner = document.createElement("div");
+        inner.className = "symbol-inner " + tierClass(meta.tier);
+
+        const wrapper = document.createElement("div");
+        wrapper.style.display = "flex";
+        wrapper.style.flexDirection = "column";
+        wrapper.style.alignItems = "center";
+
+        const label = document.createElement("div");
+        label.className = "symbol-label";
+        label.textContent = meta.label;
+
+        const sub = document.createElement("div");
+        sub.className = "symbol-sub";
+        sub.textContent = meta.name;
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(sub);
+        inner.appendChild(wrapper);
+
+        cell.innerHTML = "";
+        cell.appendChild(inner);
+      }
+    }
+  }
+
+  function tierClass(tier) {
+    if (tier === "low") return "symbol--low";
+    if (tier === "mid") return "symbol--mid";
+    if (tier === "high") return "symbol--high";
+    if (tier === "mult") return "symbol--mult";
+    return "symbol--low";
+  }
+
+  /* ===================== SPINNING ===================== */
+
+  function spinReelsOnce() {
+    const grid = [
+      [null,null,null],
+      [null,null,null],
+      [null,null,null]
+    ];
+
+    for (let c = 0; c < 3; c++) {
+      const strip = REELS[c];
+      const stop = Math.floor(Math.random() * strip.length);
+      for (let r = 0; r < 3; r++) {
+        grid[r][c] = strip[(stop + r) % strip.length];
+      }
+    }
+    return grid;
+  }
+
+  async function handleSpin() {
+    if (spinning) return;
+    if (!requireLogin()) return;
+
+    let bet = parseInt(betInput.value, 10);
+    if (isNaN(bet) || bet < 1) bet = 1;
+    betInput.value = bet;
+
+    if (bet > balance) {
+      msgPrimary.textContent = "Not enough coins for that bet.";
+      return;
+    }
+
+    spinning = true;
+    spinBtn.disabled = true;
+    msgPrimary.textContent = "Spinning…";
+    msgSecondary.textContent = "";
+    balance -= bet;
+    updateUserPanel();
+
+    // Fake spin animation: show several random frames
+    const cols = reelsContainer.querySelectorAll(".reel");
+    cols.forEach(col => col.classList.add("spinning"));
+
+    const frames = 10;
+    for (let i = 0; i < frames; i++) {
+      const g = spinReelsOnce();
+      renderGrid(g);
+      await sleep(70);
+    }
+
+    cols.forEach(col => col.classList.remove("spinning"));
+
+    const finalGrid = spinReelsOnce();
+    renderGrid(finalGrid);
+    const { totalWin, messages } = evaluateGrid(finalGrid, bet);
+
+    balance += totalWin;
+    lastWinDisplay.textContent = totalWin;
+    updateUserPanel();
+    persistBalance();
+
+    if (totalWin > 0) {
+      msgPrimary.textContent = "You won " + totalWin + " coins!";
+    } else {
+      msgPrimary.textContent = "No win this time. Try again.";
+    }
+    msgSecondary.textContent = messages.join(" • ");
+
+    spinning = false;
+    spinBtn.disabled = false;
+  }
+
+  function sleep(ms) {
+    return new Promise(res => setTimeout(res, ms));
+  }
+
+  /* ===================== EVALUATION ===================== */
+
+  function evaluateGrid(grid, bet) {
+    let totalWin = 0;
+    const messages = [];
+    const cols = reelsContainer.querySelectorAll(".reel");
+
+    PAYLINES.forEach((line, idx) => {
+      const symbols = line.map(([r,c]) => grid[r][c]);
+      const lineWin = evaluateLine(symbols, bet);
+
+      if (lineWin > 0) {
+        totalWin += lineWin;
+        messages.push("Line " + (idx+1) + ": +" + lineWin);
+        line.forEach(([r,c]) => {
+          cols[c].children[r].classList.add("highlight");
+        });
+      }
+    });
+
+    return { totalWin, messages };
+  }
+
+  function evaluateLine(symbols, bet) {
+    const [a,b,c] = symbols;
+    const counts = {};
+    [a,b,c].forEach(s => counts[s] = (counts[s] || 0) + 1);
+    const isMult = s => s === SYMBOLS.M3 || s === SYMBOLS.M5;
+
+    // 3 of a multiplier
+    if (a === b && b === c && isMult(a)) {
+      if (a === SYMBOLS.M3) return bet * 10;
+      if (a === SYMBOLS.M5) return bet * 25;
+    }
+
+    // 3-of-a-kind normal symbol
+    if (a === b && b === c && PAYOUTS[a]) {
+      return bet * PAYOUTS[a];
+    }
+
+    // 2-of-a-kind + 1 multiplier
+    let regular = null;
+    for (const sym in counts) {
+      if (counts[sym] === 2 && PAYOUTS[sym]) {
+        regular = sym;
+        break;
+      }
+    }
+    if (regular) {
+      let baseWin = bet * PAYOUTS[regular];
+      let mult = 1;
+      [a,b,c].forEach(s => {
+        if (s === SYMBOLS.M3) mult *= 3;
+        if (s === SYMBOLS.M5) mult *= 5;
+      });
+      return baseWin * mult;
+    }
+
+    return 0;
+  }
+
+  /* ===================== REWARDS & CHIPS ===================== */
+
+  const REWARDS = [
+    { name: "Small Merch (Sticker Pack)", cost: 2000 },
+    { name: "Fresh Fox Tee", cost: 5000 },
+    { name: "Gift Card", cost: 10000 },
+    { name: "Exclusive Hoodie", cost: 50000 },
+    { name: "High-End Gadget", cost: 250000 },
+    { name: "Mega Prize", cost: 1000000 }
+  ];
+
+  function redeemMenu() {
+    if (!requireLogin()) return;
+
+    let menu = "Redeem rewards (your balance: " + balance + ")\n\n";
+    REWARDS.forEach((r, i) => {
+      menu += (i+1) + ". " + r.name + " — " + r.cost + " coins\n";
+    });
+
+    const choice = prompt(menu);
+    if (!choice) return;
+    const index = parseInt(choice, 10) - 1;
+    if (index < 0 || index >= REWARDS.length) return;
+
+    const reward = REWARDS[index];
+    if (balance < reward.cost) {
+      alert("Not enough coins for " + reward.name);
+      return;
+    }
+
+    balance -= reward.cost;
+    persistBalance();
+    updateUserPanel();
+    alert("You redeemed: " + reward.name + "!");
+  }
+
+  function purchaseMenu() {
+    if (!requireLogin()) return;
+
+    let amount = prompt("$10 = 100 coins.\nEnter how many coins you want to buy (min 100, multiples of 100):");
+    if (!amount) return;
+    amount = parseInt(amount, 10);
+    if (isNaN(amount) || amount < 100 || amount % 100 !== 0) {
+      alert("Please enter a multiple of 100 (at least 100).");
+      return;
+    }
+
+    const costDollars = (amount / 100) * 10;
+    const confirmBuy = confirm("Purchase " + amount + " coins for $" + costDollars + " ?");
+
+    if (!confirmBuy) return;
+
+    balance += amount;
+    persistBalance();
+    updateUserPanel();
+    alert("Purchase successful! You now have " + balance + " coins.");
+  }
+
+  /* ===================== INIT ===================== */
+
+  createEmptyGrid();
+  const initialGrid = spinReelsOnce();
+  renderGrid(initialGrid);
+  updateUserPanel();
+  spinBtn.addEventListener("click", handleSpin);
+</script>
+</body>
+</html>

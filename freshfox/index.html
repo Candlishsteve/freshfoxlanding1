@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fresh Fox — Shoe Care Elevated</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b1b1b, #050505);
+      color: #f9f9f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 32px 20px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b, #b45309);
+      color: #111827;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      padding: 32px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(3,7,18,0.98));
+      border-radius: 18px;
+      padding: 24px 22px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    }
+
+    .hero-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-body {
+      line-height: 1.7;
+      font-size: 0.98rem;
+      color: #e5e7eb;
+    }
+
+    .hero-body b {
+      color: #fbbf24;
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .signup-card {
+      background: radial-gradient(circle at top, #111827, #020617);
+      border-radius: 18px;
+      padding: 24px 20px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.75);
+    }
+
+    .signup-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .signup-sub {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #f9fafb;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    input[type="text"]:focus, input[type="email"]:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1px #fbbf24;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #111827;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.7);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.8);
+      filter: brightness(0.95);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid #6b7280;
+      box-shadow: none;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding: 16px 10px 22px;
+    }
+  </style>
+
+  <script>
+    function registerUser() {
+      const username = document.getElementById("regUser").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+
+      if (!username) {
+        alert("Please enter a username.");
+        return;
+      }
+
+      const key = "user_" + username;
+      const existing = localStorage.getItem(key);
+
+      if (existing) {
+        alert("That user already exists. You can log in on the slot page with this name.");
+        window.location.href = "slot.html";
+        return;
+      }
+
+      // All new users start with 100 free coins
+      const user = {
+        username,
+        email,
+        points: 100
+      };
+
+      localStorage.setItem(key, JSON.stringify(user));
+
+      alert("Welcome, " + username + "! Your account is created with 100 free slot coins.");
+      // Send them straight to the slot
+      window.location.href = "slot.html";
+    }
+
+    function goToSlot() {
+      window.location.href = "slot.html";
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="logo">FRESH FOX</div>
+    <div class="tagline">Shoe Care Elevated</div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-card">
+        <div class="hero-title">Coming 2026</div>
+        <div class="hero-body">
+          Coming 2026, the only shoe care product you will need to lift your style to new heights!  
+          <br><br>
+          While we prepare <b>Fresh Fox</b> for launch, you can:
+          <ul style="margin-top: 10px; margin-left: 18px; text-align: left;">
+            <li>Sign up and claim <b>100 free slot playing coins</b></li>
+            <li>Play our exclusive Fresh Fox Slots</li>
+            <li>Earn and redeem coins for rewards</li>
+          </ul>
+        </div>
+        <p class="hero-note">
+          Keep checking in for updated launch dates and ongoing promotions.  
+          Your style is about to get a serious upgrade.
+        </p>
+      </section>
+
+      <section class="signup-card">
+        <div class="signup-title">Sign up & get 100 free coins</div>
+        <div class="signup-sub">
+          Create your Fresh Fox account to unlock the slot game, start with 100 coins, and redeem points for rewards.
+        </div>
+        <div>
+          <label for="regUser">Username</label>
+          <input id="regUser" type="text" placeholder="Choose a username">
+
+          <label for="regEmail">Email (optional)</label>
+          <input id="regEmail" type="email" placeholder="you@example.com">
+
+          <button class="btn" onclick="registerUser()">Sign Up & Play</button>
+          <button class="btn btn-secondary" onclick="goToSlot()">Already registered? Go to slot</button>
+
+          <div class="small-note">
+            On sign up you receive 100 free slot playing coins that can be used to play, earn and redeem coins while we prepare Fresh Fox for launch.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Fresh Fox &copy; 2025 — Shoe Care Elevated. All rights reserved.
+  </footer>
+</body>
+</html>
